@@ -5,3 +5,12 @@ The Woocommerce Top-Selling Products extension makes it easy to showcase your st
 For many users, the public perception of a product is a huge deal, and if they find out that a product they are considering is a best seller, it can push them to make a quicker purchase decision. 
 
 https://store.qaisarsatti.com/download/woocommerce-top-seller-product-extension/
+
+## Changelog
+
+**1.0.1**
+- The page's own content is no longer replaced by the last product after the product list.
+- - Declares compatibility with WooCommerce High-Performance Order Storage (HPOS) and the cart and checkout blocks.
+
+**1.0.0**
+- First release.

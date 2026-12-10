@@ -3,7 +3,7 @@
  * Plugin Name: Qaisar Satti Top Seller
  * Plugin URI: https://store.qaisarsatti.com
  * Description: Get the top seller product collection.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Text Domain: Qaisar Satti Store
  * Author: Qaisar Satti
  * Author URI: https://store.qaisarsatti.com
@@ -72,8 +72,8 @@
 
 						}
 
-					} 
-
+					}
+					wp_reset_postdata();
 				?> 
 			</ul>
 		</div>
@@ -82,3 +82,11 @@
 }
 
 add_shortcode('qaisarsatti-topseller', 'qaisarsatti_topseller');
+
+// Compatible with WooCommerce order storage (HPOS) and the cart and checkout blocks.
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+	}
+} );
